@@ -56,7 +56,17 @@
             </a>
         </div>
         <div class="bg-dreamy-deep/80 border border-dreamy-lavender/10 rounded-2xl py-3 px-6 shadow-xl shadow-purple-950/20 backdrop-blur-md flex flex-col hover:border-dreamy-lavender/25 transition-all duration-300 col-span-1 w-full items-center col-span-1 lg:col-span-2">
-            <span class="font-display text-2xl font-bold text-dreamy-cream tracking-wide">Placeholder for fun stats!</span>
+            <span class="font-display text-2xl font-bold text-dreamy-cream tracking-wide">Fun Stats!</span>
+            <div class="flex flex-row flex-wrap gap-8 py-4">
+                <div class="bg-dreamy-deep/80 border border-dreamy-lavender/10 rounded-2xl py-3 px-6 backdrop-blur-md flex flex-col flex-grow hover:border-dreamy-lavender/25 min-w-60 items-center">
+                    <span class="text-dreamy-cream font-display text-md">Date Joined</span>
+                    <span class="text-sm text-dreamy-lavender">{{streamer.user.date_joined.date}}</span>
+                </div>
+                <div class="bg-dreamy-deep/80 border border-dreamy-lavender/10 rounded-2xl py-3 px-6 backdrop-blur-md flex flex-col flex-grow hover:border-dreamy-lavender/25 min-w-60 items-center">
+                    <span class="text-dreamy-cream font-display text-md">Active ToDo Lists</span>
+                    <span class="text-sm text-dreamy-lavender">{{streamer.custom_lists.count}}</span>
+                </div>
+            </div>
         </div>
     </main>
 
