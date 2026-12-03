@@ -1,5 +1,7 @@
 from django.urls import path, include
+from django.conf.urls.static import static
 from . import views
+from django.conf import settings
 
 app_name = "todos"
 urlpatterns = [
@@ -12,11 +14,13 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name="dashboard"),
     path('tutorial/', views.tutorial, name="tutorial"),
     path('settings/', views.settings, name="settings"), 
+    path('profile/', views.profile, name="profile"),
+    path('profile/<str:username>', views.profile, name="profile"),
 
     # POST URLs
     path('createProfile/', views.createProfile, name="createProfile"),
     path('changeSettings', views.changeSettings, name="changeSettings"),
 
     # OBS Source
-    path('embed/<uuid:user_id>/<str:todo_list>/', views.embed, name="embed")
-]
+    path('embed/<uuid:user_id>/<str:todo_list>/', views.embed, name="embed"),
+]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

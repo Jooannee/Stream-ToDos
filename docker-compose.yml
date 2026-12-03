@@ -20,11 +20,14 @@ services:
   web:
     build: .
     command: >
-      sh -c "python manage.py migrate --noinput &&
+      sh -c "mkdir -p /app/uploads/profile_picture &&
+             cp -n /app/default.jpg /app/uploads/profile_picture/default.jpg &&
+             python manage.py migrate --noinput &&
              python manage.py collectstatic --noinput &&
              daphne -b 0.0.0.0 -p 8000 streamToDo.asgi:application"
     volumes:
       - static_volume:/app/staticfiles
+      - media_volume:/app/uploads
     environment:
       - DB_NAME=${DB_NAME:-collabtodo}
       - DB_USER=${DB_USER:-todo_user}
@@ -75,6 +78,7 @@ services:
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
       - static_volume:/app/staticfiles
+      - media_volume:/app/uploads
     depends_on:
       - web
 
@@ -92,3 +96,4 @@ services:
 volumes:
   postgres_data:
   static_volume:
+  media_volume:
