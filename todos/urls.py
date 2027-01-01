@@ -11,6 +11,8 @@ urlpatterns = [
     path('impressum/', views.imprint, {"lang": "de"}, name="impressum"),
     path('privacy/', views.privacy, {"lang": "en"}, name="privacy"),
     path('datenschutz/', views.privacy, {"lang": "de"}, name="datenschutz"),
+    path('tos/', views.tos, {"lang": "en"}, name="tos"),
+    path('nutzungsbedingungen/', views.tos, {"lang": "de"}, name="nutzungsbedingungen"),
     
     # Dashboard URLs
     path('dashboard/', views.dashboard, name="dashboard"),

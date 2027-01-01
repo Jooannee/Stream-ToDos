@@ -120,9 +120,11 @@ def changeSettings(request):
 
 def imprint(request, lang="en"):
     return render(request, 'todos/imprint.html', {"lang": lang})
-
 def privacy(request, lang="en"):
     return render(request, 'todos/privacy.html', {"lang": lang})
+def tos(request, lang="en"):
+    return render(request, 'todos/tos.html', {"lang": lang})
+    
 
 def profile(request, username:str|None=None):
     if not username:
