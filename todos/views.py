@@ -121,6 +121,9 @@ def changeSettings(request):
 def imprint(request):
     return render(request, 'todos/imprint.html')
 
+def privacy(request, lang="en"):
+    return render(request, 'todos/privacy.html', {"lang": lang})
+
 def profile(request, username:str|None=None):
     if not username:
         if not request.user.is_authenticated:

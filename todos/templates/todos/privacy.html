@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="h-full bg-[#1D1122] text-[#E0BBE4]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if lang == "de" %}Stream ToDos Datenschutzerklärung{% else %}Stream ToDos Privacy Policy{% endif %}</title>
+
+    {% load static %}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dreamy: {
+                            bg: '#1D1122',
+                            deep: '#2D1B33',
+                            mid: '#422A4A',
+                            light: '#7B5292',
+                            lavender: '#E0BBE4',
+                            cream: '#FFF7DA',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="flex flex-col min-h-full font-sans bg-gradient-to-b from-dreamy-bg via-dreamy-deep to-dreamy-bg text-slate-200">
+    {% include "todos/header_partial.html" %}
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-6">
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="{% url 'todos:index' %}" class="inline-flex items-center gap-2 text-dreamy-lavender/80 hover:text-dreamy-cream text-xs font-semibold px-4 py-2 bg-dreamy-deep/50 border border-dreamy-lavender/10 hover:border-dreamy-lavender/25 rounded-xl transition-all shadow-md">
+                <i class="fa-solid fa-arrow-left-long"></i>
+                {% if lang == "de" %}Zurück zur Startseite{% else %}Back to Home{% endif %}
+            </a>
+            <div class="flex items-center gap-2 text-xs">
+                <a href="{% url 'todos:privacy' %}" class="px-3 py-1.5 rounded-lg border transition-all {% if lang != 'de' %}bg-dreamy-mid text-dreamy-cream border-dreamy-lavender/30 font-semibold{% else %}bg-dreamy-deep/50 text-dreamy-lavender/70 border-dreamy-lavender/10 hover:text-dreamy-cream{% endif %}">
+                    English
+                </a>
+                <a href="{% url 'todos:datenschutz' %}" class="px-3 py-1.5 rounded-lg border transition-all {% if lang == 'de' %}bg-dreamy-mid text-dreamy-cream border-dreamy-lavender/30 font-semibold{% else %}bg-dreamy-deep/50 text-dreamy-lavender/70 border-dreamy-lavender/10 hover:text-dreamy-cream{% endif %}">
+                    Deutsch
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-dreamy-deep border border-dreamy-lavender/10 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-purple-950/30 space-y-6">
+            {% if lang == "de" %}
+            <div class="border-b border-dreamy-lavender/10 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h1 class="font-display text-2xl font-bold text-dreamy-cream tracking-wide flex items-center gap-2.5">
+                    <i class="fa-solid fa-shield-halved text-dreamy-lavender text-xl"></i>
+                    Datenschutzerklärung
+                </h1>
+                <span class="text-xs text-dreamy-lavender/50 font-mono">Stand: 01.01.2027</span>
+            </div>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">1. Verantwortliche Stelle</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-1 text-slate-300 leading-relaxed">
+                    <p>Verantwortlich für die Datenverarbeitung auf dieser Website (<strong>Stream ToDos</strong>) im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+                    <p class="font-semibold text-dreamy-cream text-sm pt-1">Joanne Deppe</p>
+                    <p class="text-[11px] text-dreamy-lavender/60">Amtlicher &amp; Postalischer Name: Jonas Deppe</p>
+                    <p>Desbrocksriede 8, 30855 Langenhagen, Deutschland</p>
+                    <p>E-Mail: <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a></p>
+                    <p class="pt-1 text-dreamy-lavender/70">Ein Datenschutzbeauftragter ist nach § 38 BDSG gesetzlich nicht erforderlich. Bei allen Fragen zum Datenschutz oder zur Ausübung Ihrer Rechte wenden Sie sich bitte an die oben genannte E-Mail-Adresse.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">2. Allgemeine Hinweise</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Wir verarbeiten personenbezogene Daten ausschließlich im Einklang mit der EU-Datenschutz-Grundverordnung (DSGVO), dem Bundesdatenschutzgesetz (BDSG) und dem Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG).</p>
+                    <p>Diese Website wird in Deutschland gehostet und ist weltweit erreichbar. Wir <strong>verkaufen</strong> keine personenbezogenen Daten und setzen <strong>keine</strong> Analyse-, Tracking- oder Werbe-Cookies ein.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">3. Hosting und Server-Logfiles</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Diese Website wird <strong>selbst gehostet</strong> (Self-Hosting) auf eigener Server-Hardware in Deutschland (betrieben durch die in Abschnitt 1 genannte verantwortliche Stelle). Zur Speicherung der Website- und Datenbankdaten wird kein externer Hosting-Anbieter eingesetzt.</p>
+                    <p>Bei jedem Zugriff erfassen unser Webserver (Nginx) und Applikationsserver (Daphne) automatisch technische Daten in Server-Logfiles:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>IP-Adresse</li>
+                        <li>Datum und Uhrzeit des Abrufs</li>
+                        <li>Aufgerufene URL / Pfad</li>
+                        <li>HTTP-Statuscode und übertragene Datenmenge</li>
+                        <li>Browsertyp/-version und Betriebssystem (<code>User-Agent</code>)</li>
+                        <li>Referrer-URL (sofern vom Browser übermittelt)</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-1 pt-1">
+                        <li><strong>Zweck:</strong> Technische Auslieferung, Stabilität, Fehleranalyse und Schutz vor Missbrauch/Angriffen.</li>
+                        <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb).</li>
+                        <li><strong>Speicherdauer:</strong> Server-Logfiles werden nach 7 Tagen automatisch gelöscht bzw. rotiert, sofern keine längere Aufbewahrung zur Aufklärung konkreter Sicherheitsvorfälle erforderlich ist.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">4. Twitch-Login (OAuth) und Streamer-Konten</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Registrierung und Anmeldung erfolgen ausschließlich über <strong>Twitch OAuth 2.0</strong>, betrieben durch:<br>
+                    <strong>Twitch Interactive, Inc.</strong>, 350 Bush Street, 2nd Floor, San Francisco, CA 94104, USA —
+                    <a href="https://www.twitch.tv/p/legal/privacy-notice/" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Datenschutzerklärung</a></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>OAuth-Scopes:</strong> <code>channel:bot</code> (damit unser Bot auf Ihren Twitch-Chat zugreifen kann).</li>
+                        <li><strong>Kontodaten:</strong> Twitch-Benutzer-ID, Twitch-Benutzername, Beitrittsdatum sowie OAuth-Access- und Refresh-Tokens (zur Anbindung des Twitch-Bots).</li>
+                        <li><strong>Profil- und Einstellungsdaten:</strong> Optionale Bio, hochgeladenes Profilbild, App Einstellungen sowie ein zufällig generierter Token der mit ihnen in Verbindung steht.</li>
+                        <li><strong>ToDo-Listen:</strong> Von Ihnen angelegte Listennamen und URL-sichere Bezeichner.</li>
+                        <li><strong>Zweck:</strong> Authentifizierung, Bereitstellung des Dashboards und anpassbarer OBS-Overlays sowie Betrieb des Twitch-Chat-Bots in Ihrem Kanal.</li>
+                        <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO und Art. 6 Abs. 1 lit. f DSGVO.</li>
+                        <li><strong>Drittlandtransfer:</strong> Die Datenübermittlung in die USA erfolgt auf Ihren Wunsch zur Durchführung des Twitch-Logins und der Chat-Bot-Anbindung (Art. 49 Abs. 1 lit. b DSGVO). Weitere Informationen zu den von Twitch eingesetzten Schutzmaßnahmen (z. B. Standardvertragsklauseln gemäß Art. 46 DSGVO) finden Sie in der Datenschutzerklärung von Twitch</span>.</li>
+                        <li><strong>Speicherdauer:</strong> Bis zur Kontolöschung, Widerruf bei Twitch oder Löschanfrage per E-Mail. Datenbank-Backups werden nach spätestens 30 Tagen überschrieben.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">5. Öffentliche Profilseiten und OBS-Overlays</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Öffentliche Profile (<code>/profile/&lt;username&gt;</code>):</strong> Ohne Login öffentlich abrufbar und zeigen Twitch-Benutzernamen, Profilbild, optionale Bio, Beitrittsdatum sowie die Anzahl der Listen.</li>
+                        <li><strong>OBS-Overlays (<code>/embed/&lt;obs_token&gt;/&lt;list&gt;/</code>):</strong> Enthalten ein zufälliges UUID-Token für die Nutzung als OBS-Browserquelle. Jeder, der die URL kennt oder einen Stream mit eingeblendetem Overlay ansieht, kann Listentitel und aktive Einträge (inkl. Ersteller-Benutzername und Aufgabentext) sehen.</li>
+                        <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO und Art. 6 Abs. 1 lit. f DSGVO.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">6. Twitch-Chat-Bot und Zuschauerdaten (Art. 14 DSGVO)</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Streamer können unseren Twitch-Bot (über Twitch EventSub) einbinden, damit Zuschauer über Befehle wie <code>!todos add</code>, <code>!todos list</code> und <code>!todos done</code> kollaborative ToDo-Listen nutzen können. Dabei verarbeiten wir folgende über Twitch empfangene Daten:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Ihren <strong>Twitch-Benutzernamen</strong></li>
+                        <li>Den <strong>Text Ihres ToDo-Eintrags</strong></li>
+                        <li>Indexnummer, Status sowie Zeitstempel</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-1 pt-1">
+                        <li><strong>Datenquelle:</strong> Freiwillig im Twitch-Chat abgesetzte Befehle über Twitch EventSub (indirekte Erhebung gemäß Art. 14 DSGVO).</li>
+                        <li><strong>Zweck:</strong> Erstellung, Anzeige, Verwaltung und Abschließen kollaborativer Stream-ToDos im Dashboard und OBS-Overlay.</li>
+                        <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO.</li>
+                        <li><strong>Speicherdauer:</strong> <em>Offene</em> Einträge bleiben bis zur Erledigung oder Löschung gespeichert. <em>Erledigte</em> Einträge werden nach der vom Streamer eingestellten Frist (Standard: <strong>24 Stunden</strong>) automatisch archiviert. <em>Archivierte</em> Einträge werden nach <strong>7 Tagen</strong> durch einen nächtlichen Bereinigungsjob (02:00 Uhr <code>Europe/Berlin</code>) automatisch gelöscht.</li>
+                    </ul>
+                    <p class="text-dreamy-lavender/70">Bitte geben Sie in Chat-ToDos keine sensiblen personenbezogenen Daten ein, da Einträge live im Stream sichtbar sein können.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">7. Cookies und Echtzeit-Verbindungen (WebSockets)</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-3 text-slate-300 leading-relaxed">
+                    <p>Wir setzen ausschließlich <strong>technisch notwendige Cookies</strong> (Django) ein:</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-dreamy-lavender/15 text-dreamy-cream">
+                                    <th class="py-1.5 pr-4">Cookie</th>
+                                    <th class="py-1.5 pr-4">Zweck</th>
+                                    <th class="py-1.5">Speicherdauer</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-dreamy-lavender/10">
+                                <tr>
+                                    <td class="py-1.5 pr-4 font-mono">sessionid</td>
+                                    <td class="py-1.5 pr-4">Aufrechterhaltung Ihrer Anmeldung (HTTP-only)</td>
+                                    <td class="py-1.5">Bis zu 2 Wochen (oder bis Logout)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1.5 pr-4 font-mono">csrftoken</td>
+                                    <td class="py-1.5 pr-4">Schutz vor Cross-Site-Request-Forgery (CSRF)</td>
+                                    <td class="py-1.5">Bis zu 1 Jahr</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Es werden keine Analyse-, Werbe- oder Tracking-Cookies und kein <code>localStorage</code> / <code>sessionStorage</code> verwendet. <strong>Rechtsgrundlage:</strong> § 25 Abs. 2 Nr. 2 TDDDG sowie Art. 6 Abs. 1 lit. f DSGVO. Ein Cookie-Banner ist daher nicht erforderlich.</p>
+                    <p><strong>WebSockets und Redis:</strong> Dashboard und OBS-Overlays nutzen WebSocket-Verbindungen (<code>/ws/dash/</code>, <code>/ws/todo/...</code>) über Daphne und eine interne Redis-Instanz ausschließlich als temporären Nachrichtenbroker für Echtzeit-Updates.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">8. Eingebundene Drittanbieter-CDNs und externe Ressourcen</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Zur Darstellung von Styles, Icons, Schriftarten und Skripten lädt Ihr Browser derzeit statische Dateien von externen Content Delivery Networks (CDNs). Dabei werden insbesondere Ihre <strong>IP-Adresse</strong>, Browser-Informationen (<code>User-Agent</code>) und Referrer-URL übermittelt:</p>
+                    <ol class="list-decimal pl-5 space-y-2">
+                        <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code> — <em>Fredoka</em>, <em>Inter</em>) — Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland / Google LLC, USA (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Datenschutz</a>). Eingebunden auf: Startseite, Dashboard, Profil, Impressum.</li>
+                        <li><strong>Google Hosted Libraries – jQuery</strong> (<code>ajax.googleapis.com</code>) — Google Ireland Limited / Google LLC (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Datenschutz</a>). Eingebunden auf: Dashboard, OBS-Embed.</li>
+                        <li><strong>Font Awesome über cdnjs</strong> (<code>cdnjs.cloudflare.com</code>) — Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Datenschutz</a>). Eingebunden auf: Startseite, Dashboard, Profil, Impressum.</li>
+                        <li><strong>Tailwind Play CDN</strong> (<code>cdn.tailwindcss.com</code>) — Tailwind Labs Inc. (<a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Hinweise</a>). Eingebunden auf: Startseite, Dashboard, Profil, Impressum.</li>
+                    </ol>
+                    <p><strong>Zweck &amp; Rechtsgrundlage:</strong> Einheitliche, performante Darstellung (Art. 6 Abs. 1 lit. f DSGVO). Informationen zu etwaigen US-Drittlandtransfers entnehmen Sie bitte den verlinkten Datenschutzerklärungen der Anbieter.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">9. Externe Links</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    Im Footer und auf Profilseiten befinden sich Links zu externen Plattformen (z. B. GitHub, X/Twitter, Twitch, Discord, <code>links.jooannee.dev</code>). Erst beim Anklicken werden Sie weitergeleitet; allein durch die Anzeige der Links werden keine Daten übertragen.
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">10. Ihre Rechte als betroffene Person</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+                        <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+                        <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+                        <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+                        <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+                        <li>Widerspruchsrecht bei Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO)</li>
+                        <li>Widerrufsrecht bei erteilten Einwilligungen (Art. 7 Abs. 3 DSGVO)</li>
+                    </ul>
+                    <p>Zur Ausübung Ihrer Rechte oder zur Löschung Ihres Kontos, Ihrer Twitch-Tokens oder einzelner Chat-Einträge schreiben Sie bitte an <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a>. Den Zugriff von Stream ToDos können Sie jederzeit in Ihren Twitch-Einstellungen unter <strong>Verbindungen</strong> widerrufen.</p>
+                    <p class="pt-1"><strong>Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO):</strong><br>
+                    Die Landesbeauftragte für den Datenschutz Niedersachsen (LfD Niedersachsen), Prinzenstraße 5, 30159 Hannover —
+                    <a href="https://lfd.niedersachsen.de" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">lfd.niedersachsen.de</a></p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">11. Internationale Nutzung, Sicherheit &amp; Änderungen</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p><strong>Internationale Nutzung:</strong> Stream ToDos wird von Deutschland aus betrieben und unterliegt vorrangig EU- und deutschem Recht (DSGVO, BDSG, TDDDG). Dieselben Datenschutzgrundsätze (Transparenz, Datenminimierung, kein Datenverkauf, Auskunfts- und Löschrechte) gelten für alle Nutzer weltweit.</p>
+                    <p><strong>Datensicherheit:</strong> Wir setzen angemessene technische und organisatorische Maßnahmen (Art. 32 DSGVO) ein, u. a. abgeschottete Datenbank-/Redis-Netzwerke, verschlüsselte Übertragung (HTTPS/WSS), CSRF-Schutz und HTTP-only-Session-Cookies.</p>
+                    <p><strong>Änderungen:</strong> Wir behalten uns vor, diese Datenschutzerklärung bei Weiterentwicklung von Stream ToDos anzupassen. Die aktuelle Fassung ist stets im Footer verlinkt.</p>
+                </div>
+            </section>
+            {% else %}
+            <div class="border-b border-dreamy-lavender/10 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h1 class="font-display text-2xl font-bold text-dreamy-cream tracking-wide flex items-center gap-2.5">
+                    <i class="fa-solid fa-shield-halved text-dreamy-lavender text-xl"></i>
+                    Privacy Policy
+                </h1>
+                <span class="text-xs text-dreamy-lavender/50 font-mono">Last updated: 01.01.2027</span>
+            </div>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">1. Controller (Data Protection Contact)</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-1 text-slate-300 leading-relaxed">
+                    <p>The controller responsible for data processing on this website (<strong>Stream ToDos</strong>) under the EU General Data Protection Regulation (GDPR) is:</p>
+                    <p class="font-semibold text-dreamy-cream text-sm pt-1">Joanne Deppe</p>
+                    <p class="text-[11px] text-dreamy-lavender/60">Official / Postal Name: Jonas Deppe</p>
+                    <p>Desbrocksriede 8, 30855 Langenhagen, Germany</p>
+                    <p>Email: <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a></p>
+                    <p class="pt-1 text-dreamy-lavender/70">No Data Protection Officer is legally required under § 38 BDSG. For all privacy-related inquiries or requests to exercise your rights, please contact the email address above.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">2. General Information &amp; Scope</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>We process personal data strictly in accordance with the EU General Data Protection Regulation (GDPR), the German Federal Data Protection Act (BDSG), and the German Telecommunications-Digital-Services-Data-Protection Act (TDDDG).</p>
+                    <p>This website is hosted in Germany and is accessible worldwide. We do <strong>not</strong> sell your personal data, run advertising trackers, or use analytics cookies.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">3. Hosting &amp; Server Log Files</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>This website is <strong>self-hosted</strong> on our own server hardware located in Germany (operated by the controller listed in Section 1). No external hosting provider is used for storing website or database data.</p>
+                    <p>Each time you access Stream ToDos, our web server (Nginx) and application server (Daphne) automatically record technical information in server log files:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>IP address</li>
+                        <li>Date and time of the request</li>
+                        <li>Requested URL / path</li>
+                        <li>HTTP status code and amount of data transferred</li>
+                        <li>Browser type/version and operating system (<code>User-Agent</code>)</li>
+                        <li>Referrer URL (if transmitted by your browser)</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-1 pt-1">
+                        <li><strong>Purpose:</strong> Technical delivery, stability, error diagnosis, and security/abuse prevention.</li>
+                        <li><strong>Legal basis:</strong> Art. 6(1)(f) GDPR (legitimate interest in secure and reliable operation).</li>
+                        <li><strong>Retention:</strong> Server log files are automatically deleted or rotated after 7 days, unless needed longer for investigating a specific security incident.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">4. Twitch Login (OAuth) &amp; Streamer Accounts</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Registration and login are exclusively handled via <strong>Twitch OAuth 2.0</strong>, operated by:<br>
+                    <strong>Twitch Interactive, Inc.</strong>, 350 Bush Street, 2nd Floor, San Francisco, CA 94104, USA —
+                    <a href="https://www.twitch.tv/p/legal/privacy-notice/" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Privacy Notice</a></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>OAuth scopes:</strong> <code>channel:bot</code> (to allow our bot to interact with your Twitch chat)</li>
+                        <li><strong>Account data:</strong> Twitch user ID, Twitch username, date joined, and OAuth access &amp; refresh tokens (stored in our database so the Twitch chat bot can operate on your channel).</li>
+                        <li><strong>Profile &amp; configuration data:</strong> Optional bio, uploaded profile picture, app settings, and a randomly generated token, linked to you.</li>
+                        <li><strong>Todo lists:</strong> List names and URL-safe identifiers created by you.</li>
+                        <li><strong>Purpose:</strong> Authenticating you, providing the dashboard and customizable OBS overlays, and connecting the Stream ToDos Twitch bot to your channel.</li>
+                        <li><strong>Legal basis:</strong> Art. 6(1)(b) GDPR and Art. 6(1)(f) GDPR.</li>
+                        <li><strong>International data transfer:</strong> Please note that connecting via Twitch involves data transfers to the USA initiated by you to use the Twitch login and chat bot integration (Art. 49(1)(b) GDPR). For Twitch's own transfer safeguards (such as EU Standard Contractual Clauses under Art. 46 GDPR), please see Twitch's Privacy Notice</span>.</li>
+                        <li><strong>Retention:</strong> Stored until you delete your account, revoke access via Twitch, or request deletion by email. Database backups are retained for up to 30 days before being overwritten.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">5. Public Profile Pages &amp; OBS Overlays</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Public profiles (<code>/profile/&lt;username&gt;</code>):</strong> Publicly accessible without login, displaying the Twitch username, profile picture, optional bio, date joined, and number of todo lists.</li>
+                        <li><strong>OBS overlays (<code>/embed/&lt;obs_token&gt;/&lt;list&gt;/</code>):</strong> Contain a random UUID token intended for use as an OBS Browser Source. Anyone with the URL—or watching a livestream displaying it—can see the active list title and its active todo items (including creator usernames and task text).</li>
+                        <li><strong>Legal basis:</strong> Art. 6(1)(b) GDPR and Art. 6(1)(f) GDPR.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">6. Twitch Chat Bot &amp; Viewer Data (Art. 14 GDPR Notice)</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Streamers who connect their channel use our Twitch bot (powered by Twitch EventSub) so viewers can interact with collaborative todo lists using commands such as <code>!todos add</code>, <code>!todos list</code>, and <code>!todos done</code>. We process the following data received via Twitch:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Your <strong>Twitch username</strong></li>
+                        <li>The <strong>text of the todo item</strong> you submit</li>
+                        <li>Assigned item index, status, and timestamps</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-1 pt-1">
+                        <li><strong>Source of data:</strong> Twitch chat messages submitted voluntarily via Twitch EventSub in a participating streamer's channel (indirect collection under Art. 14 GDPR).</li>
+                        <li><strong>Purpose:</strong> Creating, listing, displaying, and completing collaborative on-stream todo items on the dashboard and OBS overlay.</li>
+                        <li><strong>Legal basis:</strong> Art. 6(1)(f) GDPR.</li>
+                        <li><strong>Retention &amp; automatic deletion:</strong> <em>Pending</em> items remain stored until marked complete or deleted by the streamer (or upon deletion request). <em>Completed</em> items are automatically archived after the streamer's configured delay (default: <strong>24 hours</strong>). <em>Archived</em> items are automatically purged after <strong>7 days</strong> by a nightly cleanup job (02:00 <code>Europe/Berlin</code>).</li>
+                    </ul>
+                    <p class="text-dreamy-lavender/70">Please avoid submitting sensitive personal information in chat todo commands, as items may be broadcast live on stream.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">7. Cookies &amp; Real-Time Connections (WebSockets)</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-3 text-slate-300 leading-relaxed">
+                    <p>We only use <strong>strictly necessary technical cookies</strong> set by Django:</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-dreamy-lavender/15 text-dreamy-cream">
+                                    <th class="py-1.5 pr-4">Cookie</th>
+                                    <th class="py-1.5 pr-4">Purpose</th>
+                                    <th class="py-1.5">Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-dreamy-lavender/10">
+                                <tr>
+                                    <td class="py-1.5 pr-4 font-mono">sessionid</td>
+                                    <td class="py-1.5 pr-4">Maintains your login session (HTTP-only)</td>
+                                    <td class="py-1.5">Up to 2 weeks (or until logout)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1.5 pr-4 font-mono">csrftoken</td>
+                                    <td class="py-1.5 pr-4">Protects forms against CSRF attacks</td>
+                                    <td class="py-1.5">Up to 1 year</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>We do not use analytics, advertising, or preference-tracking cookies, and we do not use <code>localStorage</code> or <code>sessionStorage</code>. <strong>Legal basis:</strong> § 25 Abs. 2 Nr. 2 TDDDG and Art. 6(1)(f) GDPR. No cookie consent banner is required.</p>
+                    <p><strong>WebSockets &amp; Redis:</strong> The dashboard and OBS overlays maintain WebSocket connections (<code>/ws/dash/</code>, <code>/ws/todo/...</code>) routed through Daphne and an internal Redis instance purely as a temporary message broker for real-time updates.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">8. Third-Party CDNs &amp; External Resources</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>To render styles, icons, fonts, and interactive scripts, your browser currently loads static resources from external Content Delivery Networks (CDNs). When requested, your <strong>IP address</strong>, browser information (<code>User-Agent</code>), and referrer URL are transmitted to the respective provider:</p>
+                    <ol class="list-decimal pl-5 space-y-2">
+                        <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code> — <em>Fredoka</em>, <em>Inter</em>) — Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland / Google LLC, USA (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Privacy Policy</a>). Used on: Homepage, Dashboard, Profile, Imprint.</li>
+                        <li><strong>Google Hosted Libraries — jQuery</strong> (<code>ajax.googleapis.com</code>) — Google Ireland Limited / Google LLC (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Privacy Policy</a>). Used on: Dashboard, OBS Embed.</li>
+                        <li><strong>Font Awesome via cdnjs</strong> (<code>cdnjs.cloudflare.com</code>) — Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Privacy Policy</a>). Used on: Homepage, Dashboard, Profile, Imprint.</li>
+                        <li><strong>Tailwind Play CDN</strong> (<code>cdn.tailwindcss.com</code>) — Tailwind Labs Inc. (<a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">Info</a>). Used on: Homepage, Dashboard, Profile, Imprint.</li>
+                    </ol>
+                    <p><strong>Purpose &amp; Legal basis:</strong> Fast, consistent visual rendering and functionality (Art. 6(1)(f) GDPR). Please refer to each provider's privacy policy for details on international transfers (e.g., EU–US Data Privacy Framework / SCCs).</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">9. External Links</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    Our footer and profile pages contain links to external platforms (e.g., GitHub, X/Twitter, Twitch, Discord, <code>links.jooannee.dev</code>). Clicking these links takes you to the respective third-party site; no data is transmitted merely by displaying the link.
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">10. Your Rights Under the GDPR</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Right of access (Art. 15 GDPR)</li>
+                        <li>Right to rectification (Art. 16 GDPR)</li>
+                        <li>Right to erasure / "right to be forgotten" (Art. 17 GDPR)</li>
+                        <li>Right to restriction of processing (Art. 18 GDPR)</li>
+                        <li>Right to data portability (Art. 20 GDPR)</li>
+                        <li>Right to object to processing based on Art. 6(1)(f) GDPR (Art. 21 GDPR)</li>
+                        <li>Right to withdraw consent at any time (Art. 7(3) GDPR)</li>
+                    </ul>
+                    <p>To exercise any of these rights—or to request deletion of your streamer account, Twitch OAuth tokens, or chat-submitted todo items—email <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a>. You can also revoke Stream ToDos' access at any time in your Twitch account settings under <strong>Connections</strong>.</p>
+                    <p class="pt-1"><strong>Right to lodge a complaint with a supervisory authority (Art. 77 GDPR):</strong><br>
+                    Die Landesbeauftragte für den Datenschutz Niedersachsen (LfD Niedersachsen), Prinzenstraße 5, 30159 Hannover, Germany —
+                    <a href="https://lfd.niedersachsen.de" target="_blank" rel="noopener noreferrer" class="text-dreamy-cream hover:underline">lfd.niedersachsen.de</a></p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">11. International Users, Security &amp; Changes</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p><strong>International users:</strong> Although Stream ToDos is operated from Germany and primarily governed by EU/German law (GDPR, BDSG, TDDDG), we apply the same privacy protections (transparency, data minimization, no sale of personal data, and access/deletion rights) to all users worldwide. We do not sell personal data or share it for cross-context behavioral advertising.</p>
+                    <p><strong>Security measures:</strong> We implement appropriate technical and organizational measures (Art. 32 GDPR), including access-controlled database/Redis networks, encrypted transport (HTTPS/WSS), CSRF protection, and HTTP-only session cookies.</p>
+                    <p><strong>Changes:</strong> We may update this Privacy Policy as Stream ToDos evolves. The current version will always be linked in the footer of the website.</p>
+                </div>
+            </section>
+            {% endif %}
+        </div>
+
+    </main>
+
+    {% include "todos/footer_partial.html" %}
+</body>
+</html>
