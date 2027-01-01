@@ -19,12 +19,13 @@ urlpatterns = [
     path('tutorial/', views.tutorial, name="tutorial"),
     path('settings/', views.settings, name="settings"), 
     path('profile/', views.profile, name="profile"),
-    path('profile/<str:username>', views.profile, name="profile"),
+    path('profile/<str:username>/', views.profile, name="profile"),
 
     # POST URLs
     path('createProfile/', views.createProfile, name="createProfile"),
-    path('changeSettings', views.changeSettings, name="changeSettings"),
+    path('changeSettings/', views.changeSettings, name="changeSettings"),
 
     # OBS Source
     path('embed/<uuid:user_id>/<str:todo_list>/', views.embed, name="embed"),
+    path('pomodoro/<uuid:user_id>/', views.pomodoro, name="pomodoro"),
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -170,6 +170,29 @@ function updateListCount(diff) {
     }
 }
 
+
+function pomodoroPlay() {
+    if (socket && socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({
+            type: "pomodoro_play",
+        }));
+    }
+}
+function pomodoroPause() {
+    if (socket && socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({
+            type: "pomodoro_pause",
+        }));
+    }
+}
+function pomodoroStop() {
+    if (socket && socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({
+            type: "pomodoro_stop",
+        }));
+    }
+}
+
 window.showToast = function(message, type = "success") {
     const container = document.getElementById("toast-container");
     if (!container) return;
@@ -217,6 +240,20 @@ document.addEventListener('DOMContentLoaded', () => {
         createList(input.val());
         input.val("");
     });
-    
+
+    $(".session-input").change(function(event) {
+        const workInput = $("#sessionWorkLength")
+        const breakInput = $("#sessionBreakLength")
+        const amountInput = $("#sessionAmount")
+
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({
+                type: "pomodoro_change",
+                work_length: workInput.val(),
+                break_length: breakInput.val(),
+                session_amount: amountInput.val()
+        }));
+    }
+    })    
     formListenersCreateItem();
 });

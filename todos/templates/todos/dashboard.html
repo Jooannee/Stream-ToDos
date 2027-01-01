@@ -42,6 +42,7 @@
     
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="{% static 'todos/dash.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'todos/dash.css' %}">
 </head>
 <script type="text/javascript">
     function copyObsLink(todoList) {
@@ -49,6 +50,18 @@
         navigator.clipboard.writeText(finalLink).then(() => {
             if (window.showToast) {
                 window.showToast(`${todoList} URL copied to clipboard!`);
+            } else {
+                alert("OBS Source URL copied!");
+            }
+        }).catch(err => {
+            console.error("Failed to copy text: ", err);
+        });
+    }
+    function pomodoroLink() {
+        let finalLink = window.location.protocol + "//" + window.location.host + "/pomodoro/" + "{{ streamer.obs_token }}"
+        navigator.clipboard.writeText(finalLink).then(() => {
+            if (window.showToast) {
+                window.showToast("Pomodoro URL copied to clipboard!");
             } else {
                 alert("OBS Source URL copied!");
             }
@@ -122,16 +135,38 @@
                 </div>
             </div>
 
-            <div class="bg-dreamy-deep/80 border border-dreamy-lavender/10 rounded-2xl px-6 py-3 shadow-xl shadow-purple-950/20 backdrop-blur-md hover:border-dreamy-lavender/25 transition-all duration-300">
+            <div class="flex flex-col gap-3 bg-dreamy-deep/80 border border-dreamy-lavender/10 rounded-2xl px-6 py-3 shadow-xl shadow-purple-950/20 backdrop-blur-md hover:border-dreamy-lavender/25 transition-all duration-300">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="bg-dreamy-mid/50 p-2.5 rounded-xl border border-dreamy-lavender/10 text-dreamy-cream">
-                        <i class="fa-solid fa-chart-simple text-base"></i>
+                        <i class="fa-solid fa-stopwatch text-base"></i>
                     </div>
-                    <h2 class="font-display text-lg font-bold text-dreamy-cream tracking-wide">Your Stats</h2>
+                    <h2 class="font-display text-lg font-bold text-dreamy-cream tracking-wide">Pomodoro Timer</h2>
                 </div>
-                <div class="flex items-center justify-center text-center text-dreamy-lavender">
-                    <p>Coming Soon&trade;! (maybe/hopefully/we'll see/it's me after all)</p>
+
+                <div class="flex flex-col flex-grow items-center gap-4">
+                    <div class="flex flex-row gap-2">
+                        <input type="number" name="sessionWorkLength" id="sessionWorkLength" placeholder="Session Length" class="session-input bg-[#180E1C] border border-dreamy-lavender/15 focus:border-dreamy-lavender text-sm block w-full pl-3 pr-3 py-2.5 rounded-lg outline-none text-dreamy-cream transition-all placeholder-dreamy-lavender/30">
+                        <input type="number" name="sessionBreakLength" id="sessionBreakLength" placeholder="Break Length" class="session-input bg-[#180E1C] border border-dreamy-lavender/15 focus:border-dreamy-lavender text-sm block w-full pl-3 pr-3 py-2.5 rounded-lg outline-none text-dreamy-cream transition-all placeholder-dreamy-lavender/30">
+                        <input type="number" name="sessionAmount" id="sessionAmount" placeholder="Sessions" class="session-input bg-[#180E1C] border border-dreamy-lavender/15 focus:border-dreamy-lavender text-sm block w-full pl-3 pr-3 py-2.5 rounded-lg outline-none text-dreamy-cream transition-all placeholder-dreamy-lavender/30">
+                    </div>
+                    <div class="flex flex-row gap-4">
+                                    <button onclick="pomodoroPlay()" class="p-2 rounded-lg text-dreamy-lavender/90 hover:text-dreamy-cream hover:bg-dreamy-mid border border-transparent text-3xl font-medium transition-all" title="Start Timer"><i class="fa-solid fa-play"></i></button>
+                                    <button onclick="pomodoroPause()" class="p-2 rounded-lg text-dreamy-lavender/90 hover:text-dreamy-cream hover:bg-dreamy-mid border border-transparent text-3xl font-medium transition-all" title="Pause Timer"><i class="fa-solid fa-pause"></i></button>
+                                    <button onclick="pomodoroStop()" class="p-2 rounded-lg text-dreamy-lavender/90 hover:text-dreamy-cream hover:bg-dreamy-mid border border-transparent text-3xl font-medium transition-all" title="Stop Timer"><i class="fa-solid fa-stop"></i></button>
+                    </div>
+
                 </div>
+
+                <button onclick="pomodoroLink()" class="w-full flex items-center justify-between bg-dreamy-mid/55 hover:bg-dreamy-mid border border-dreamy-lavender/15 hover:border-dreamy-lavender/30 rounded-xl px-4 py-3 transition-all group shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-hourglass text-dreamy-cream/70 group-hover:text-dreamy-cream text-base group-hover:scale-105 transition-transform"></i>
+                        <div class="text-left">
+                            <p class="text-xs font-semibold text-slate-200 group-hover:text-white">Timer OBS Source</p>
+                            <p class="text-[10px] text-dreamy-lavender/80">Load before changing values above!</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-copy text-dreamy-lavender/40 group-hover:text-dreamy-cream text-sm transition-colors"></i>
+                </button>
             </div>
         </div>
 
