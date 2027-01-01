@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="h-full bg-[#1D1122] text-[#E0BBE4]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if lang == "de" %}Stream ToDos Nutzungsbedingungen{% else %}Stream ToDos Terms of Service{% endif %}</title>
+
+    {% load static %}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dreamy: {
+                            bg: '#1D1122',
+                            deep: '#2D1B33',
+                            mid: '#422A4A',
+                            light: '#7B5292',
+                            lavender: '#E0BBE4',
+                            cream: '#FFF7DA',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="flex flex-col min-h-full font-sans bg-gradient-to-b from-dreamy-bg via-dreamy-deep to-dreamy-bg text-slate-200">
+    {% include "todos/header_partial.html" %}
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-6">
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="{% url 'todos:index' %}" class="inline-flex items-center gap-2 text-dreamy-lavender/80 hover:text-dreamy-cream text-xs font-semibold px-4 py-2 bg-dreamy-deep/50 border border-dreamy-lavender/10 hover:border-dreamy-lavender/25 rounded-xl transition-all shadow-md">
+                <i class="fa-solid fa-arrow-left-long"></i>
+                {% if lang == "de" %}Zurück zur Startseite{% else %}Back to Home{% endif %}
+            </a>
+            <div class="flex items-center gap-2 text-xs">
+                <a href="{% url 'todos:tos' %}" class="px-3 py-1.5 rounded-lg border transition-all {% if lang != 'de' %}bg-dreamy-mid text-dreamy-cream border-dreamy-lavender/30 font-semibold{% else %}bg-dreamy-deep/50 text-dreamy-lavender/70 border-dreamy-lavender/10 hover:text-dreamy-cream{% endif %}">
+                    English
+                </a>
+                <a href="{% url 'todos:nutzungsbedingungen' %}" class="px-3 py-1.5 rounded-lg border transition-all {% if lang == 'de' %}bg-dreamy-mid text-dreamy-cream border-dreamy-lavender/30 font-semibold{% else %}bg-dreamy-deep/50 text-dreamy-lavender/70 border-dreamy-lavender/10 hover:text-dreamy-cream{% endif %}">
+                    Deutsch
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-dreamy-deep border border-dreamy-lavender/10 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-purple-950/30 space-y-6">
+            {% if lang == "de" %}
+            <div class="border-b border-dreamy-lavender/10 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h1 class="font-display text-2xl font-bold text-dreamy-cream tracking-wide flex items-center gap-2.5">
+                    <i class="fa-solid fa-file-contract text-dreamy-lavender text-xl"></i>
+                    Nutzungsbedingungen
+                </h1>
+                <span class="text-xs text-dreamy-lavender/50 font-mono">Stand: 01.01.2027</span>
+            </div>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">1. Geltungsbereich und Leistungsbeschreibung</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Diese Nutzungsbedingungen regeln die Nutzung von <strong>Stream ToDos</strong>, betrieben von Joanne Deppe (Amtlicher &amp; Postalischer Name: Jonas Deppe, Desbrocksriede 8, 30855 Langenhagen, Deutschland; Kontakt: <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a>).</p>
+                    <p>Stream ToDos ist ein kostenloses Web-Tool mit Twitch-Chat-Bot, mit dem Streamer kollaborative ToDo-Listen erstellen, im Dashboard verwalten, Einträge über Twitch-Chat-Befehle entgegennehmen und in OBS-Browserquellen-Overlays anzeigen können. Der Dienst befindet sich derzeit in der <strong>Open Beta</strong>.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">2. Konto und Twitch-Login</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Für die Nutzung des Dashboards ist eine Anmeldung über ein gültiges <strong>Twitch-Konto</strong> (OAuth 2.0) erforderlich.</li>
+                        <li>Bei der Nutzung von Stream ToDos gelten ergänzend die Nutzungsbedingungen und Community-Richtlinien von Twitch.</li>
+                        <li>Sie sind dafür verantwortlich, Ihre OBS-Overlay-URLs vertraulich zu behandeln, sofern Dritte keinen direkten Zugriff darauf erhalten sollen.</li>
+                        <li>Sie können die Nutzung jederzeit beenden, indem Sie die Verbindung in Ihren Twitch-Einstellungen widerrufen und/oder die Löschung Ihres Kontos per E-Mail an <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a> anfordern.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">3. Zulässige Nutzung</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Sie verpflichten sich, Stream ToDos <strong>nicht</strong> zu nutzen, um:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Rechtswidrige, beleidigende, belästigende, hasserfüllte, jugendgefährdende oder Rechte Dritter verletzende Inhalte hochzuladen, einzureichen oder anzuzeigen (einschließlich Profilbildern, Bios, Listennamen und ToDo-Einträgen).</li>
+                        <li>Die Website, WebSockets oder den Twitch-Bot zu missbrauchen, zuzuspammen, zu überlasten, automatisiert auszulesen oder Sicherheitsmechanismen zu umgehen.</li>
+                        <li>Sich als eine andere Person auszugeben oder gegen geltendes Recht bzw. Rechte Dritter (z. B. Urheber-, Marken- oder Persönlichkeitsrechte) zu verstoßen.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">4. Nutzer- und zuschauergenerierte Inhalte</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Sie behalten die Rechte an den von Ihnen erstellten oder hochgeladenen Inhalten (z. B. Listennamen, Bios, Profilbildern, ToDo-Einträgen). Sie räumen Stream ToDos ein einfaches, widerrufliches Nutzungsrecht ein, diese Inhalte ausschließlich zum Betrieb des Dienstes zu speichern, zu verarbeiten, anzupassen (z. B. Zuschneiden von Profilbildern) und anzuzeigen.</li>
+                        <li><strong>Moderationsverantwortung im Stream:</strong> Stream ToDos ermöglicht es Zuschauern in verbundenen Twitch-Chats, freie Texte per Bot-Befehl einzureichen. Streamer sind selbst für die Moderation ihres Twitch-Chats sowie dafür verantwortlich, welche Inhalte in ihrem Stream bzw. OBS-Overlay angezeigt werden (z. B. durch Limits pro Zuschauer oder das Löschen/Archivieren von Einträgen).</li>
+                        <li>Wir behalten uns vor, Inhalte zu entfernen oder Zugänge einzuschränken, wenn sie gegen diese Bedingungen oder geltendes Recht verstoßen.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">5. Verfügbarkeit und Open-Beta-Hinweis</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Stream ToDos wird kostenlos und <strong>„wie besehen“ / nach Verfügbarkeit</strong> im Rahmen einer Open Beta bereitgestellt.</li>
+                        <li>Es besteht kein Anspruch auf unterbrechungsfreie Verfügbarkeit, dauerhafte Datenspeicherung oder Kompatibilität mit künftigen Änderungen der Twitch-API. Funktionen können jederzeit geändert, pausiert oder eingestellt werden.</li>
+                        <li>Bitte speichern Sie keine kritischen oder sensiblen personenbezogenen Daten in Stream ToDos.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">6. Haftung</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Für diesen unentgeltlich bereitgestellten Dienst haften wir unbeschränkt bei <strong>Vorsatz</strong> und <strong>grober Fahrlässigkeit</strong>, bei <strong>Verletzung von Leben, Körper oder Gesundheit</strong> sowie bei zwingender gesetzlicher Haftung (z. B. nach dem Produkthaftungsgesetz).</li>
+                        <li>Im Übrigen ist die Haftung für leichte Fahrlässigkeit im gesetzlich zulässigen Umfang ausgeschlossen.</li>
+                        <li>Für Inhalte verlinkter externer Websites sowie für Chat-Beiträge dritter Twitch-Zuschauer übernehmen wir keine Verantwortung.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">7. Sperrung, Beendigung &amp; Datenschutz</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>Wir behalten uns vor, Konten, Listen oder den Bot-Zugriff bei Verstößen gegen diese Nutzungsbedingungen, bei Missbrauch oder aus rechtlichen bzw. sicherheitsrelevanten Gründen zu sperren oder zu löschen. Sie können die Löschung Ihres Kontos und Ihrer Daten jederzeit per E-Mail an <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a> verlangen.</p>
+                    <p>Informationen zur Verarbeitung personenbezogener Daten finden Sie in unserer <a href="{% url 'todos:datenschutz' %}" class="text-dreamy-cream hover:underline">Datenschutzerklärung</a>.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">8. Änderungen &amp; Anwendbares Recht</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p><strong>Änderungen:</strong> Wir können diese Nutzungsbedingungen bei Weiterentwicklung von Stream ToDos anpassen. Die aktuelle Fassung ist stets im Footer verlinkt. Die fortgesetzte Nutzung nach Inkrafttreten einer Änderung gilt als Zustimmung.</p>
+                    <p><strong>Anwendbares Recht:</strong> Es gilt das Recht der <strong>Bundesrepublik Deutschland</strong> unter Ausschluss des UN-Kaufrechts (CISG). Zwingende Verbraucherschutzvorschriften Ihres Wohnsitzstaates bleiben hiervon unberührt, soweit anwendbar.</p>
+                </div>
+            </section>
+            {% else %}
+            <div class="border-b border-dreamy-lavender/10 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h1 class="font-display text-2xl font-bold text-dreamy-cream tracking-wide flex items-center gap-2.5">
+                    <i class="fa-solid fa-file-contract text-dreamy-lavender text-xl"></i>
+                    Terms of Service
+                </h1>
+                <span class="text-xs text-dreamy-lavender/50 font-mono">Last updated: 01.01.2027</span>
+            </div>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">1. Scope &amp; Service Description</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>These Terms of Service govern your use of <strong>Stream ToDos</strong>, operated by Joanne Deppe (Official/Postal Name: Jonas Deppe, Desbrocksriede 8, 30855 Langenhagen, Germany; contact: <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a>).</p>
+                    <p>Stream ToDos is a free web tool and Twitch chat bot that lets streamers create collaborative to-do lists, manage them in a dashboard, receive items from Twitch chat commands, and display them in OBS Browser Source overlays. The service is currently provided as an <strong>Open Beta</strong>.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">2. Accounts &amp; Twitch Login</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Access to the dashboard requires authentication via a valid <strong>Twitch account</strong> (OAuth 2.0).</li>
+                        <li>You must comply with Twitch's own Terms of Service and Community Guidelines when using Stream ToDos.</li>
+                        <li>You are responsible for keeping your OBS overlay URLs private if you do not want others to view them directly.</li>
+                        <li>You may stop using the service at any time by revoking access in your Twitch account connections and/or requesting account deletion via <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a>.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">3. Acceptable Use</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>You agree <strong>not</strong> to use Stream ToDos to:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Upload, submit, or display illegal, defamatory, harassing, hateful, explicit, or rights-infringing content (including profile pictures, bios, list names, and to-do items).</li>
+                        <li>Abuse, spam, overload, scrape, or attempt to disrupt or bypass the security of the website, WebSockets, or Twitch bot.</li>
+                        <li>Impersonate another person or violate applicable laws or third-party rights (e.g., copyright, trademark, or privacy rights).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">4. User- &amp; Viewer-Generated Content</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>You retain ownership of the content you create or upload (e.g., list names, bios, profile pictures, to-do items). You grant Stream ToDos a non-exclusive, revocable license to store, process, resize (for profile pictures), and display that content solely as needed to operate the service.</li>
+                        <li><strong>Stream moderation responsibility:</strong> Stream ToDos allows viewers in a connected Twitch chat to submit free-text to-do items via bot commands. Streamers are solely responsible for moderating their Twitch chat and deciding what is displayed on their stream or OBS overlay (for example, by configuring viewer limits or deleting/archiving items).</li>
+                        <li>We may remove content or restrict access if it violates these terms or applicable law, or if we are notified of an unlawful entry.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">5. Availability &amp; Open Beta Notice</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Stream ToDos is provided free of charge and <strong>"as is" / "as available"</strong> during Open Beta.</li>
+                        <li>We do not guarantee uninterrupted uptime, data persistence, or compatibility with future Twitch API changes. Features may be modified, paused, or discontinued at any time.</li>
+                        <li>Please do not store critical or sensitive personal data in Stream ToDos lists.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">6. Liability</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>For a service provided free of charge, we are liable without limitation for <strong>intent</strong> (<em>Vorsatz</em>) and <strong>gross negligence</strong> (<em>grobe Fahrlässigkeit</em>), as well as for damages resulting from <strong>injury to life, body, or health</strong>, and where mandatory statutory liability applies (e.g., under the German Product Liability Act).</li>
+                        <li>In all other cases, liability for slight negligence is excluded to the extent permitted by German law.</li>
+                        <li>We are not responsible for the content of external websites linked from Stream ToDos or for Twitch chat messages submitted by third-party viewers.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">7. Suspension, Termination &amp; Privacy</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p>We reserve the right to suspend or delete accounts, lists, or bot access if these terms are violated, if the service is abused, or if required for legal or security reasons. You may request deletion of your account and data at any time by emailing <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a>.</p>
+                    <p>Information about how we process personal data is set out in our <a href="{% url 'todos:privacy' %}" class="text-dreamy-cream hover:underline">Privacy Policy</a>.</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/80 uppercase tracking-wider">8. Changes &amp; Governing Law</h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p><strong>Changes:</strong> We may update these Terms of Service as Stream ToDos evolves. The current version will always be linked in the footer of the website. Continued use of the service after an update takes effect constitutes acceptance of the updated terms.</p>
+                    <p><strong>Governing law:</strong> These Terms of Service are governed by the laws of the <strong>Federal Republic of Germany</strong>, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). Mandatory consumer protection provisions of your country of residence remain unaffected where applicable.</p>
+                </div>
+            </section>
+            {% endif %}
+        </div>
+
+    </main>
+
+    {% include "todos/footer_partial.html" %}
+</body>
+</html>

@@ -36,6 +36,8 @@ else:
     CSRF_TRUSTED_ORIGINS = [f"https://{host.strip()}" for host in ALLOWED_HOSTS if host]
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # Application definition
@@ -173,7 +175,6 @@ SOCIALACCOUNT_PROVIDERS = {
     'twitch': {
         'SCOPE': [
             'channel:bot',
-            'user:read:email'
         ],
     }
 }

@@ -118,14 +118,18 @@ def changeSettings(request):
     streamer.save()
     return HttpResponseRedirect(reverse("todos:dashboard"))
 
-def imprint(request):
-    return render(request, 'todos/imprint.html')
+def imprint(request, lang="en"):
+    return render(request, 'todos/imprint.html', {"lang": lang})
+def privacy(request, lang="en"):
+    return render(request, 'todos/privacy.html', {"lang": lang})
+def tos(request, lang="en"):
+    return render(request, 'todos/tos.html', {"lang": lang})
+    
 
 def profile(request, username:str|None=None):
     if not username:
         if not request.user.is_authenticated:
             return HttpResponseRedirect(reverse("todos:index"))
-        print(request.user.username)
         streamer = get_object_or_404(StreamerProfile, twitch_username=request.user.username)
     else:
         streamer = get_object_or_404(StreamerProfile, twitch_username=username)
