@@ -173,7 +173,6 @@ SOCIALACCOUNT_PROVIDERS = {
     'twitch': {
         'SCOPE': [
             'channel:bot',
-            'user:read:email'
         ],
     }
 }
