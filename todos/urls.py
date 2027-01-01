@@ -7,8 +7,8 @@ app_name = "todos"
 urlpatterns = [
     # Homepage
     path('', views.index, name="index"),
-    path('imprint/', views.imprint, name="imprint"),
-    path('impressum/', views.imprint, name="impressum"),
+    path('imprint/', views.imprint, {"lang": "en"}, name="imprint"),
+    path('impressum/', views.imprint, {"lang": "de"}, name="impressum"),
     path('privacy/', views.privacy, {"lang": "en"}, name="privacy"),
     path('datenschutz/', views.privacy, {"lang": "de"}, name="datenschutz"),
     

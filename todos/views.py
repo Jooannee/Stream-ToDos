@@ -118,8 +118,8 @@ def changeSettings(request):
     streamer.save()
     return HttpResponseRedirect(reverse("todos:dashboard"))
 
-def imprint(request):
-    return render(request, 'todos/imprint.html')
+def imprint(request, lang="en"):
+    return render(request, 'todos/imprint.html', {"lang": lang})
 
 def privacy(request, lang="en"):
     return render(request, 'todos/privacy.html', {"lang": lang})

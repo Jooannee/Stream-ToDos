@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de" class="h-full bg-[#1D1122] text-[#E0BBE4]">
+<html lang="{{ lang }}" class="h-full bg-[#1D1122] text-[#E0BBE4]">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stream ToDos Impressum / Legal Notice</title>
+    <title>{% if lang == "de" %}Stream ToDos Impressum{% else %}Stream ToDos Imprint / Legal Notice{% endif %}</title>
 
     {% load static %}
     <script src="https://cdn.tailwindcss.com"></script>
@@ -38,16 +38,24 @@
     {% include "todos/header_partial.html" %}
     <main class="flex-grow max-w-2xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-6">
         
-        <div class="flex items-center justify-between">
-                <a href="{% url 'todos:index' %}" class="inline-flex items-center gap-2 text-dreamy-lavender/80 hover:text-dreamy-cream text-xs font-semibold px-4 py-2 bg-dreamy-deep/50 border border-dreamy-lavender/10 hover:border-dreamy-lavender/25 rounded-xl transition-all shadow-md">
-                    <i class="fa-solid fa-arrow-left-long"></i> Zurück zur Startseite
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="{% url 'todos:index' %}" class="inline-flex items-center gap-2 text-dreamy-lavender/80 hover:text-dreamy-cream text-xs font-semibold px-4 py-2 bg-dreamy-deep/50 border border-dreamy-lavender/10 hover:border-dreamy-lavender/25 rounded-xl transition-all shadow-md">
+                <i class="fa-solid fa-arrow-left-long"></i>
+                {% if lang == "de" %}Zurück zur Startseite{% else %}Back to Home{% endif %}
+            </a>
+            <div class="flex items-center gap-2 text-xs">
+                <a href="{% url 'todos:imprint' %}" class="px-3 py-1.5 rounded-lg border transition-all {% if lang != 'de' %}bg-dreamy-mid text-dreamy-cream border-dreamy-lavender/30 font-semibold{% else %}bg-dreamy-deep/50 text-dreamy-lavender/70 border-dreamy-lavender/10 hover:text-dreamy-cream{% endif %}">
+                    English
                 </a>
-            <span class="text-xs text-dreamy-lavender/40 font-mono">§ 5 DDG</span>
+                <a href="{% url 'todos:impressum' %}" class="px-3 py-1.5 rounded-lg border transition-all {% if lang == 'de' %}bg-dreamy-mid text-dreamy-cream border-dreamy-lavender/30 font-semibold{% else %}bg-dreamy-deep/50 text-dreamy-lavender/70 border-dreamy-lavender/10 hover:text-dreamy-cream{% endif %}">
+                    Deutsch
+                </a>
+            </div>
         </div>
 
         <div class="bg-dreamy-deep border border-dreamy-lavender/10 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-purple-950/30 space-y-6">
-            
-            <div class="border-b border-dreamy-lavender/10 pb-4">
+            {% if lang == "de" %}
+            <div class="border-b border-dreamy-lavender/10 pb-4 flex flex-wrap items-baseline justify-between gap-2">
                 <h1 class="font-display text-2xl font-bold text-dreamy-cream tracking-wide flex items-center gap-2.5">
                     <i class="fa-solid fa-scale-balanced text-dreamy-lavender text-xl"></i>
                     Impressum
@@ -55,7 +63,7 @@
             </div>
 
             <section class="space-y-2">
-                <h2 class="font-display text-sm font-bold text-dreamy-cream uppercase tracking-wider text-dreamy-lavender/60">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/60 uppercase tracking-wider">
                     Angaben gemäß § 5 DDG
                 </h2>
                 <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-1 text-slate-300 leading-relaxed">
@@ -68,7 +76,7 @@
             </section>
 
             <section class="space-y-2">
-                <h2 class="font-display text-sm font-bold text-dreamy-cream uppercase tracking-wider text-dreamy-lavender/60">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/60 uppercase tracking-wider">
                     Kontakt
                 </h2>
                 <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
@@ -78,7 +86,39 @@
                     </p>
                 </div>
             </section>
+            {% else %}
+            <div class="border-b border-dreamy-lavender/10 pb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h1 class="font-display text-2xl font-bold text-dreamy-cream tracking-wide flex items-center gap-2.5">
+                    <i class="fa-solid fa-scale-balanced text-dreamy-lavender text-xl"></i>
+                    Imprint
+                </h1>
+            </div>
 
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/60 uppercase tracking-wider">
+                    Information Pursuant to § 5 DDG (German Digital Services Act)
+                </h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-1 text-slate-300 leading-relaxed">
+                    <p class="font-semibold text-dreamy-cream text-sm">Joanne Deppe</p>
+                    <p class="text-[11px] text-dreamy-lavender/60">Official &amp; Postal Name: Jonas Deppe</p>
+                    <p>Desbrocksriede 8</p>
+                    <p>30855 Langenhagen</p>
+                    <p>Germany</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="font-display text-sm font-bold text-dreamy-lavender/60 uppercase tracking-wider">
+                    Contact
+                </h2>
+                <div class="bg-[#180E1C] border border-dreamy-lavender/15 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+                    <p class="flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-dreamy-lavender/60 w-4"></i>
+                        <span>Email: <a href="mailto:joanne@jooannee.dev" class="text-dreamy-cream hover:underline">joanne@jooannee.dev</a></span>
+                    </p>
+                </div>
+            </section>
+            {% endif %}
         </div>
 
     </main>
