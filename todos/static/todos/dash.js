@@ -170,6 +170,17 @@ function updateListCount(diff) {
     }
 }
 
+
+function pomodoroPlay() {
+
+}
+function pomodoroPause() {
+
+}
+function pomodoroStop() {
+    
+}
+
 window.showToast = function(message, type = "success") {
     const container = document.getElementById("toast-container");
     if (!container) return;
