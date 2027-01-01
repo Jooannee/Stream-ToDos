@@ -293,6 +293,59 @@ class DashConsumer(AsyncWebsocketConsumer):
                         "message": str(e)
                     }))
 
+            case "pomodoro_change":
+                work_time = text_data_json["work_length"]
+                break_time = text_data_json["break_length"]
+                sessions = text_data_json["session_amount"]
+                try:
+                    if not work_time: work_time = 30
+                    else: work_time = int(work_time)
+                    if not break_time: break_time = 5
+                    else: break_time = int(break_time)
+                    if not sessions: sessions = 3
+                    else: sessions = int(sessions)
+                    
+                    profile = await self.get_streamer_by_name(str(self.scope["user"]))
+                    uid = profile.obs_token
+
+                    await self.channel_layer.group_send(f"pomodoro_{uid}", {
+                        "type": "pomodoro_change",
+                        "work_time": work_time,
+                        "break_time": break_time,
+                        "sessions": sessions
+                    })
+                    await self.send(text_data=json.dumps({
+                        "type": "success",
+                        "message": "Pomodoro values changed"
+                    }))
+
+                except Exception as e:
+                    await self.send(text_data=json.dumps({
+                        "type": "error",
+                        "message": str(e)
+                    }))
+                
+
+
+            case "pomodoro_play":
+                profile = await self.get_streamer_by_name(str(self.scope["user"]))
+                uid = profile.obs_token
+                await self.channel_layer.group_send(f"pomodoro_{uid}", {
+                    "type": "pomodoro_play"
+                })
+            case "pomodoro_pause":
+                profile = await self.get_streamer_by_name(str(self.scope["user"]))
+                uid = profile.obs_token
+                await self.channel_layer.group_send(f"pomodoro_{uid}", {
+                    "type": "pomodoro_pause"
+                })
+            case "pomodoro_stop":
+                profile = await self.get_streamer_by_name(str(self.scope["user"]))
+                uid = profile.obs_token
+                await self.channel_layer.group_send(f"pomodoro_{uid}", {
+                    "type": "pomodoro_stop"
+                })
+            
             case _:
                 await self.send(text_data=json.dumps({
                     "type": "error",
@@ -401,3 +454,41 @@ class DashConsumer(AsyncWebsocketConsumer):
     @database_sync_to_async
     def get_streamer_lists(self, streamer):
         return list(TodoList.objects.filter(streamer=streamer))
+
+class PomodoroConsumer(AsyncWebsocketConsumer):
+    async def connect(self):
+        self.user_id = str(self.scope["url_route"]["kwargs"]["user_id"])
+        self.group_name = f"pomodoro_{self.user_id}"
+
+        await self.channel_layer.group_add(
+            self.group_name,
+            self.channel_name
+        )
+
+        await self.accept()
+    async def disconnect(self, code):
+        await self.channel_layer.group_discard(
+            self.group_name,
+            self.channel_name
+        )
+
+    async def pomodoro_change(self, event):
+        await self.send(text_data=json.dumps({
+            "type": "value_change",
+            "work_time": event["work_time"],
+            "break_time": event["break_time"],
+            "sessions": event["sessions"]
+        }))
+
+    async def pomodoro_play(self, event):
+        await self.send(text_data=json.dumps({
+            "type": "play"
+        }))
+    async def pomodoro_pause(self, event):
+        await self.send(text_data=json.dumps({
+            "type": "pause"
+        }))
+    async def pomodoro_stop(self, event):
+        await self.send(text_data=json.dumps({
+            "type": "stop"
+        }))
