@@ -135,3 +135,9 @@ def profile(request, username:str|None=None):
         streamer = get_object_or_404(StreamerProfile, twitch_username=username)
     
     return render(request, 'todos/profile.html', {"streamer": streamer})
+
+def pomodoro(request, user_id:UUID):
+    streamer = get_object_or_404(StreamerProfile, obs_token=user_id)
+    theme = streamer.active_theme
+
+    return render(request, 'todos/pomodoro.html', {"token":user_id, "theme":theme})
