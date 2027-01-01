@@ -13,19 +13,12 @@
 
             {% if user.is_authenticated %}
             <div class="flex items-center gap-4">
-                <div class="bg-dreamy-mid text-dreamy-lavender text-xs px-3 py-1.5 rounded-full font-medium border border-dreamy-lavender/10">
-                    <i class="fa-brands fa-twitch text-[13px]"></i>
-                    <span class="text-xs font-semibold">@{{ user.username }}</span>
-                </div>
-                
-                <div class="h-6 w-[1px] bg-dreamy-lavender/10 hidden sm:block"></div>
-
                 <div class="flex items-center gap-2">
                     <a href="{% url 'todos:settings' %}" class="text-xs sm:text-sm text-dreamy-lavender/80 hover:text-dreamy-cream px-3 py-2 rounded-md transition-colors hover:bg-dreamy-mid/40" title="Widget Settings">
                         <i class="fa-solid fa-sliders sm:mr-1"></i> <span class="hidden sm:inline">Settings</span>
                     </a>
-                    <a href="/accounts/" class="text-xs sm:text-sm text-dreamy-lavender/80 hover:text-dreamy-cream px-3 py-2 rounded-md transition-colors hover:bg-dreamy-mid/40" title="Account Settings">
-                        <i class="fa-solid fa-user-cog sm:mr-1"></i> <span class="hidden sm:inline">Account</span>
+                    <a href="/profile/" class="text-xs sm:text-sm text-dreamy-lavender/80 hover:text-dreamy-cream px-3 py-2 rounded-md transition-colors hover:bg-dreamy-mid/40" title="Profile">
+                        <i class="fa-solid fa-user-cog sm:mr-1"></i> <span class="hidden sm:inline">{{user.username}}</span>
                     </a>
                     <a href="{% url 'account_logout' %}" class="text-xs sm:text-sm text-red-300 hover:text-red-200 px-3 py-2 rounded-md transition-colors hover:bg-red-950/20">
                         <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
