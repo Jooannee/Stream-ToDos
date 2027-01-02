@@ -171,5 +171,10 @@ class ColorTheme(models.Model):
     item_title_font_col = ColorField(format="hex")
     item_strike_col = ColorField(format="hex")
 
+    timer_bg_col = ColorField(format="hex")
+    timer_timer_col = ColorField(format="hex")
+    timer_session_col = ColorField(format="hex")
+    timer_icons_col = ColorField(format="hex")
+
     def __str__(self):
         return f"(Public) {self.name}" if self.public else self.name
