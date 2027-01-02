@@ -94,7 +94,11 @@ function renderSessionLabel() {
 
     if (totalSteps === 0 || state.currentStep >= totalSteps) {
         sessionTextEl.textContent = "Done!";
-    } else if (isWorkStep(state.currentStep)) {
+    }
+    else if (state.isPaused) {
+        sessionTextEl.textContent = "Paused";
+    }
+    else if (isWorkStep(state.currentStep)) {
         sessionTextEl.textContent = "Session";
     } else {
         sessionTextEl.textContent = "Break";
@@ -227,7 +231,7 @@ function pauseTimer() {
     state.isRunning = false;
     state.isPaused = true;
     state.endTime = null;
-    renderTimer();
+    renderAll();
 }
 
 function stopTimer() {
